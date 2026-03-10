@@ -4,131 +4,177 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>Nissan GTR Generations</title>
 
 <style>
 
+/* Base Styles */
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:Segoe UI, sans-serif;
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: 'Segoe UI', sans-serif;
 }
 
-/* Animated gradient background */
-
+/* Neon car-inspired animated background */
 body{
-background: linear-gradient(-45deg,#89f7fe,#66a6ff,#fbc2eb,#a6c1ee);
-background-size:400% 400%;
-animation:gradientMove 10s ease infinite;
-min-height:100vh;
+  min-height:100vh;
+  overflow-x:hidden;
+  background:#0a0a0a; /* dark road/night vibe */
+  position:relative;
 }
 
-@keyframes gradientMove{
-0%{background-position:0% 50%;}
-50%{background-position:100% 50%;}
-100%{background-position:0% 50%;}
+/* Speed streaks effect */
+body::before, body::after {
+  content:'';
+  position:absolute;
+  top:0;
+  left:50%;
+  width:200%;
+  height:200%;
+  background: radial-gradient(circle, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 80%);
+  transform:rotate(45deg);
+  animation: streaks 5s linear infinite;
+  pointer-events:none;
+}
+
+body::after {
+  transform:rotate(-45deg);
+  animation-duration:7s;
+}
+
+@keyframes streaks{
+  0%{transform: translateY(-100%) rotate(45deg);}
+  100%{transform: translateY(100%) rotate(45deg);}
+}
+
+/* Glow overlay for neon effect */
+.glow-overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 0, 120,0.2), transparent 70%),
+              radial-gradient(circle at 70% 70%, rgba(0, 200, 255,0.15), transparent 70%);
+  pointer-events:none;
+  animation: glowShift 10s ease infinite;
+}
+
+@keyframes glowShift{
+  0%,100%{background-position:0% 0%, 100% 100%;}
+  50%{background-position:10% 20%, 90% 80%;}
 }
 
 /* Header */
-
 header{
-text-align:center;
-padding:50px 20px;
-color:white;
+  text-align:center;
+  padding:50px 20px;
+  color:white;
+  position:relative;
+  z-index:1;
 }
 
 header h1{
-font-size:48px;
-letter-spacing:2px;
-text-shadow:0 5px 15px rgba(0,0,0,0.3);
+  font-size:48px;
+  letter-spacing:2px;
+  text-shadow:0 5px 15px rgba(255,255,255,0.4);
 }
 
 header p{
-margin-top:10px;
+  margin-top:10px;
+  font-size:18px;
+  text-shadow:0 3px 8px rgba(255,255,255,0.3);
 }
 
 /* Grid */
-
 .container{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:30px;
-padding:40px;
-max-width:1200px;
-margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  padding:40px;
+  max-width:1200px;
+  margin:auto;
+  position:relative;
+  z-index:1;
 }
 
 /* Cards */
-
 .card{
-background:rgba(255,255,255,0.3);
-backdrop-filter:blur(10px);
-border-radius:15px;
-overflow:hidden;
-cursor:pointer;
-transition:0.3s;
-box-shadow:0 10px 25px rgba(0,0,0,0.2);
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);
+  border-radius:15px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 10px 25px rgba(0,0,0,0.5), 0 0 20px rgba(0,200,255,0.3);
 }
 
 .card:hover{
-transform:translateY(-10px) scale(1.03);
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 15px 35px rgba(0,0,0,0.6), 0 0 30px rgba(0,255,255,0.5);
 }
 
 /* Video */
-
 .card video{
-width:100%;
-height:200px;
-object-fit:cover;
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  filter:brightness(1.1) contrast(1.2);
 }
 
 /* Content */
-
 .card-content{
-padding:20px;
-color:#222;
+  padding:20px;
+  color:white;
 }
 
 .card-content h2{
-margin-bottom:10px;
+  margin-bottom:10px;
 }
 
 .card-content p{
-font-size:14px;
+  font-size:14px;
+  color:#ddd;
 }
 
 /* Popup */
-
 .popup{
-position:fixed;
-top:0;
-left:0;
-width:100%;
-height:100%;
-background:rgba(0,0,0,0.6);
-display:none;
-align-items:center;
-justify-content:center;
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.85);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  z-index:2;
 }
 
 .popup-content{
-background:white;
-padding:30px;
-border-radius:12px;
-max-width:400px;
-text-align:center;
+  background:#111;
+  padding:30px;
+  border-radius:12px;
+  max-width:400px;
+  text-align:center;
+  color:white;
+  box-shadow:0 10px 30px rgba(0,255,255,0.4);
 }
 
 .popup-content button{
-margin-top:15px;
-padding:10px 18px;
-border:none;
-background:#66a6ff;
-color:white;
-border-radius:6px;
-cursor:pointer;
+  margin-top:15px;
+  padding:10px 18px;
+  border:none;
+  background:#00c8ff;
+  color:white;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.2s;
+}
+
+.popup-content button:hover{
+  background:#0ff;
 }
 
 </style>
@@ -136,99 +182,80 @@ cursor:pointer;
 
 <body>
 
+<div class="glow-overlay"></div>
+
 <header>
-<h1>Nissan GTR Generations</h1>
-<p>The Evolution of Godzilla</p>
+  <h1>Nissan GTR Generations</h1>
+  <p>The Evolution of Godzilla</p>
 </header>
 
 <div class="container">
 
-<!-- R32 -->
+  <!-- R32 -->
+  <div class="card" onclick="showInfo('R32 GT-R','1989–1994. The R32 dominated racing and earned the nickname Godzilla.')">
+    <video autoplay muted loop>
+      <source src="videos/r32.mp4" type="video/mp4">
+    </video>
+    <div class="card-content">
+      <h2>R32 GT-R</h2>
+      <p>The rebirth of the Skyline legend.</p>
+    </div>
+  </div>
 
-<div class="card" onclick="showInfo('R32 GT-R','1989–1994. The R32 dominated racing and earned the nickname Godzilla.')">
+  <!-- R33 -->
+  <div class="card" onclick="showInfo('R33 GT-R','1995–1998. Improved aerodynamics and Nürburgring performance.')">
+    <video autoplay muted loop>
+      <source src="videos/r33.mp4" type="video/mp4">
+    </video>
+    <div class="card-content">
+      <h2>R33 GT-R</h2>
+      <p>A more refined racing machine.</p>
+    </div>
+  </div>
 
-<video autoplay muted loop>
-<source src="videos/r32.mp4" type="video/mp4">
-</video>
+  <!-- R34 -->
+  <div class="card" onclick="showInfo('R34 GT-R','1999–2002. One of the most iconic JDM cars in the world.')">
+    <video autoplay muted loop>
+      <source src="videos/r34.mp4" type="video/mp4">
+    </video>
+    <div class="card-content">
+      <h2>R34 GT-R</h2>
+      <p>The fan-favorite legend.</p>
+    </div>
+  </div>
 
-<div class="card-content">
-<h2>R32 GT-R</h2>
-<p>The rebirth of the Skyline legend.</p>
-</div>
-
-</div>
-
-<!-- R33 -->
-
-<div class="card" onclick="showInfo('R33 GT-R','1995–1998. Improved aerodynamics and Nürburgring performance.')">
-
-<video autoplay muted loop>
-<source src="videos/r33.mp4" type="video/mp4">
-</video>
-
-<div class="card-content">
-<h2>R33 GT-R</h2>
-<p>A more refined racing machine.</p>
-</div>
-
-</div>
-
-<!-- R34 -->
-
-<div class="card" onclick="showInfo('R34 GT-R','1999–2002. One of the most iconic JDM cars in the world.')">
-
-<video autoplay muted loop>
-<source src="videos/r34.mp4" type="video/mp4">
-</video>
-
-<div class="card-content">
-<h2>R34 GT-R</h2>
-<p>The fan-favorite legend.</p>
-</div>
-
-</div>
-
-<!-- R35 -->
-
-<div class="card" onclick="showInfo('R35 GT-R','2007–Present. A modern supercar killer with advanced AWD.')">
-
-<video autoplay muted loop>
-<source src="videos/r35.mp4" type="video/mp4">
-</video>
-
-<div class="card-content">
-<h2>R35 GT-R</h2>
-<p>The modern Godzilla.</p>
-</div>
-
-</div>
+  <!-- R35 -->
+  <div class="card" onclick="showInfo('R35 GT-R','2007–Present. A modern supercar killer with advanced AWD.')">
+    <video autoplay muted loop>
+      <source src="videos/r35.mp4" type="video/mp4">
+    </video>
+    <div class="card-content">
+      <h2>R35 GT-R</h2>
+      <p>The modern Godzilla.</p>
+    </div>
+  </div>
 
 </div>
 
 <!-- Popup -->
-
 <div class="popup" id="popup">
-
-<div class="popup-content">
-<h2 id="title"></h2>
-<p id="text"></p>
-<button onclick="closePopup()">Close</button>
-</div>
-
+  <div class="popup-content">
+    <h2 id="title"></h2>
+    <p id="text"></p>
+    <button onclick="closePopup()">Close</button>
+  </div>
 </div>
 
 <script>
-
 function showInfo(title,text){
-document.getElementById("popup").style.display="flex";
-document.getElementById("title").innerText=title;
-document.getElementById("text").innerText=text;
+  document.getElementById("popup").style.display="flex";
+  document.getElementById("title").innerText=title;
+  document.getElementById("text").innerText=text;
 }
 
 function closePopup(){
-document.getElementById("popup").style.display="none";
+  document.getElementById("popup").style.display="none";
 }
-
 </script>
 
 </body>
